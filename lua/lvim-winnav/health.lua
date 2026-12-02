@@ -79,7 +79,13 @@ local function check_multiplexer(health)
     end
 
     local bound, marks = backend.has_bindings()
-    if bound and marks then
+    if bound == nil then
+        health.info(
+            ("%s cannot be asked about its keybindings — `:LvimWinNav mux-config` prints the block to compare with"):format(
+                backend.name
+            )
+        )
+    elseif bound and marks then
         health.ok("the running multiplexer forwards the keys, testing the pane mark")
     elseif bound then
         health.warn("the multiplexer forwards the keys, but not via the pane mark (a process guess per keypress)")

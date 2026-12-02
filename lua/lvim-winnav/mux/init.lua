@@ -38,7 +38,7 @@ local M = {}
 ---@field is_zoomed            fun(): boolean
 ---@field mark_pane            fun(on: boolean): boolean
 ---@field pane_marked          fun(): boolean?
----@field has_bindings         fun(): boolean, boolean
+---@field has_bindings         fun(): boolean?, boolean?  nil: cannot be asked
 ---@field config_block         fun(): string[]
 ---@field commands             fun(): table<string, string>
 

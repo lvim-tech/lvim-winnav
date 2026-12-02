@@ -135,9 +135,9 @@ function M.commands()
 end
 
 --- Kitty's mappings live in kitty.conf; there is no query for them.
----@return boolean bound, boolean marks
+---@return boolean? bound, boolean? marks  nil: this multiplexer cannot be asked
 function M.has_bindings()
-    return false, false
+    return nil, nil
 end
 
 --- The ready-to-paste block for `kitty.conf`: the mirror keys, passed through to Neovim when the focused

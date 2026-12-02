@@ -127,9 +127,9 @@ function M.commands()
 end
 
 --- WezTerm's bindings live in its own Lua config; there is no way to query them from here.
----@return boolean bound, boolean marks
+---@return boolean? bound, boolean? marks  nil: this multiplexer cannot be asked
 function M.has_bindings()
-    return false, false
+    return nil, nil
 end
 
 --- The ready-to-paste block for `~/.wezterm.lua`: the mirror keys, forwarded to Neovim when the pane runs it

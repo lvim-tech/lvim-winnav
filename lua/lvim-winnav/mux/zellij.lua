@@ -158,9 +158,9 @@ function M.commands()
 end
 
 --- Zellij's keybindings live in its KDL config; there is no query for them.
----@return boolean bound, boolean marks
+---@return boolean? bound, boolean? marks  nil: this multiplexer cannot be asked
 function M.has_bindings()
-    return false, false
+    return nil, nil
 end
 
 --- The ready-to-paste KDL blocks: the nav keys are piped to the lvim-winnav Zellij plugin (shipped in this
