@@ -3,8 +3,7 @@
 -- This is the ONE place where lvim-winnav overlaps its sibling lvim-winmove, which already owns "exchange
 -- two windows' content" (buffer + view, each window keeping its own position and options). So it is not
 -- reimplemented here: this module resolves the DIRECTIONAL target (lvim-winnav's job — adjacency) and calls
--- `lvim-winmove.swap_with(target)` (lvim-winmove's job — the exchange). Without lvim-winmove installed there
--- is no swap, and the caller is told so once — never a second implementation.
+-- `lvim-winmove.swap_with(target)` (lvim-winmove's job — the exchange). lvim-winmove is a required dependency.
 --
 -- `move_cursor_with_buffer` decides where you end up: with it, the cursor FOLLOWS the buffer into the window
 -- it was moved to; without it, the cursor stays where it is and now shows the buffer that came the other way.
@@ -28,13 +27,7 @@ function M.swap(dir)
         return false
     end
 
-    local ok, winmove = pcall(require, "lvim-winmove")
-    if not ok or type(winmove.swap_with) ~= "function" then
-        vim.notify("lvim-winnav: a directional swap needs lvim-winmove", vim.log.levels.WARN)
-        return false
-    end
-
-    if not winmove.swap_with(target) then
+    if not require("lvim-winmove").swap_with(target) then
         return false
     end
     if config.move_cursor_with_buffer then

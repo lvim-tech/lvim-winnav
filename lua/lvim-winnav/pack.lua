@@ -4,11 +4,11 @@
 
 return {
     requires = {
+        "lvim-tech/lvim-ui",
         "lvim-tech/lvim-utils",
         "lvim-tech/lvim-winmove",
     },
     optional = {
         "lvim-tech/lvim-msgarea",
-        "lvim-tech/lvim-ui",
     },
 }
