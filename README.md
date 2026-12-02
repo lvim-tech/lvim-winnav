@@ -49,6 +49,11 @@ nothing here requires the plugin's own tmux half.)
 
 ## Install
 
+Requires [lvim-utils](https://github.com/lvim-tech/lvim-utils), [lvim-ui](https://github.com/lvim-tech/lvim-ui) and
+[lvim-winmove](https://github.com/lvim-tech/lvim-winmove) (which needs
+[lvim-winpick](https://github.com/lvim-tech/lvim-winpick)). Optional:
+[lvim-msgarea](https://github.com/lvim-tech/lvim-msgarea) (an edge move down descends into the docked zone).
+
 With the lvim-tech installer:
 
 ```lua
@@ -57,8 +62,17 @@ require("lvim-installer").install({ "lvim-tech/lvim-winnav" })
 
 Or with Neovim's native package manager:
 
+[lvim-pack](https://github.com/lvim-tech/lvim-pack) installs and loads the required plugins by itself (from
+`pack.lua`); other plugin managers do not, so list them as below.
+
 ```lua
-vim.pack.add({ "https://github.com/lvim-tech/lvim-winnav" })
+vim.pack.add({
+    { src = "https://github.com/lvim-tech/lvim-utils" },
+    { src = "https://github.com/lvim-tech/lvim-ui" },
+    { src = "https://github.com/lvim-tech/lvim-winpick" },
+    { src = "https://github.com/lvim-tech/lvim-winmove" },
+    { src = "https://github.com/lvim-tech/lvim-winnav" },
+})
 ```
 
 Then, in tmux (the other half):

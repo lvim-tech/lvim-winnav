@@ -7,7 +7,7 @@
 --   • whether its binary is reachable, and the EXACT commands the plugin would run
 --   • whether THIS pane is currently marked as running Neovim (`@lvim_nvim`)
 --   • whether the RUNNING multiplexer already forwards the keys (and whether those bindings use the mark)
---   • the effective edge behaviour per direction, and which optional integrations are present
+--   • the effective edge behaviour per direction, and the required and optional integrations
 -- Read-only: nothing is mutated, nothing is marked, no pane is selected.
 --
 ---@module "lvim-winnav.health"
@@ -109,7 +109,7 @@ function M.check()
     if pcall(require, "lvim-winmove") then
         health.ok("lvim-winmove found (a directional swap delegates the exchange to it)")
     else
-        health.info("lvim-winmove not found — `:LvimWinNav swap` is unavailable (nothing else is affected)")
+        health.error("lvim-winmove not found — it is required (install lvim-tech/lvim-winmove)")
     end
 
     local ok_msg, msgarea = pcall(require, "lvim-msgarea")

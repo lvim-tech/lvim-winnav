@@ -27,6 +27,11 @@ It owns directional NAVIGATION, RESIZING and the multiplexer HANDOFF.
 lvim-winpick picks a window by label; lvim-winmove rearranges windows — a
 directional swap here delegates the exchange to lvim-winmove.
 
+Requires lvim-utils, lvim-ui and lvim-winmove (which needs lvim-winpick).
+Optional: lvim-msgarea (an edge move down descends into the docked zone).
+lvim-pack installs and loads the required plugins by itself (from pack.lua);
+other plugin managers do not, so list them yourself.
+
 ==============================================================================
 2. THE TWO HALVES                                           *lvim-winnav-halves*
 
@@ -319,7 +324,7 @@ nothing that way); nothing is ever guessed.
     • whether the running multiplexer forwards the keys, and whether those
       bindings use the mark (a process guess still works, but forks per key)
     • the effective `at_edge` per direction, and the resize step in cells
-    • which optional integrations are present (lvim-winmove, lvim-msgarea)
+    • the required plugins and the optional lvim-msgarea integration
 
 vim:tw=78:ts=8:ft=help:norl:
 
