@@ -157,7 +157,7 @@ Colours are palette KEYS (never a hex) and tints are ROLE names in the shared
 5. COMMANDS                                               *lvim-winnav-commands*
 
                                                                   *:LvimWinNav*
-:LvimWinNav left|down|up|right
+:LvimWinNav `left|down|up|right`
     Move the cursor to the window that way; at the edge, run the configured
     `at_edge` behaviour.
 
@@ -180,7 +180,7 @@ Colours are palette KEYS (never a hex) and tints are ROLE names in the shared
 
                                                         *lvim-winnav.move()*
 require("lvim-winnav").move({dir})
-    Move the cursor to the window in {dir} ("left"|"down"|"up"|"right"). At the
+    Move the cursor to the window in {dir} `("left"|"down"|"up"|"right")`. At the
     edge, run the `at_edge` behaviour. Returns whether anything happened.
 
                                                       *lvim-winnav.resize()*
