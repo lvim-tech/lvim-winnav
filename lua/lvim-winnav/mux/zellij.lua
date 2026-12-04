@@ -130,6 +130,8 @@ function M.mark_pane(on)
     end
     if on then
         argv[#argv + 1] = config.multiplexer.pane_option
+        -- marking happens at startup and nothing waits for it; unmarking must be done before the editor is gone
+        return exec.start(argv)
     end
     return (exec.run(argv))
 end

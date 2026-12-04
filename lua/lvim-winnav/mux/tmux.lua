@@ -141,7 +141,8 @@ end
 function M.mark_pane(on)
     local option = config.multiplexer.pane_option
     if on then
-        return (exec.run(argv("set-option", { "-p", option, "1" })))
+        -- marking happens at startup and nothing waits for it; unmarking below must finish before the editor exits
+        return exec.start(argv("set-option", { "-p", option, "1" }))
     end
     return (exec.run(argv("set-option", { "-p", "-u", option })))
 end
